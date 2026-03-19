@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Light Pages</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5F0E8;
+      --parchment: #EDE5D0;
+      --gold: #C9A84C;
+      --gold-light: #E2C97E;
+      --ink: #1A1510;
+      --ink-mid: #3D3228;
+      --ink-soft: #6B5E4E;
+      --warm-white: #FAF7F2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4rem;
+      background: rgba(245, 240, 232, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8rem 4rem 6rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,168,76,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 20%, rgba(201,168,76,0.07) 0%, transparent 60%);
+    }
+
+    /* Decorative open book lines */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 50%;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      position: relative;
+      text-align: center;
+      max-width: 860px;
+      animation: fadeUp 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+      animation: fadeUp 1.2s 0.2s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+      animation: fadeUp 1.2s 0.35s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+      animation: fadeUp 1.2s 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      max-width: 580px;
+      margin: 0 auto 3rem;
+      animation: fadeUp 1.2s 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 1.2s 0.75s ease forwards;
+      opacity: 0;
+    }
+
+    .btn-primary {
+      padding: 0.9rem 2.5rem;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      transition: background 0.35s, color 0.35s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn-outline {
+      padding: 0.9rem 2.5rem;
+      background: transparent;
+      color: var(--ink);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(26,21,16,0.3);
+      transition: border-color 0.35s, color 0.35s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: fadeUp 1.2s 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 4rem; }
+
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ── CATEGORIES ── */
+    #categories {
+      background: var(--warm-white);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .categories-header {
+      text-align: center;
+      margin-bottom: 4.5rem;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .category-card {
+      background: var(--cream);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+      cursor: default;
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--gold);
+      transition: height 0.4s ease;
+    }
+
+    .category-card:hover::before { height: 100%; }
+    .category-card:hover { background: var(--parchment); }
+
+    .category-icon {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .category-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .category-desc {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    /* ── FEATURED ── */
+    #featured {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 4rem;
+    }
+
+    .featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+    }
+
+    .featured-header a {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      transition: opacity 0.3s;
+    }
+
+    .featured-header a:hover { opacity: 0.7; }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .book-card {
+      cursor: pointer;
+    }
+
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 2/3;
+      margin-bottom: 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-cover-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      transition: transform 0.45s ease;
+    }
+
+    .book-card:hover .book-cover-inner { transform: scale(1.04); }
+
+    .cover-1 { background: linear-gradient(145deg, #2C1810 0%, #5C3520 50%, #8B5E3C 100%); }
+    .cover-2 { background: linear-gradient(145deg, #0D1F2D 0%, #1A3A52 50%, #2E6B8A 100%); }
+    .cover-3 { background: linear-gradient(145deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%); }
+    .cover-4 { background: linear-gradient(145deg, #2D2016 0%, #4A3525 50%, #7A5C3A 100%); }
+
+    .cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.3;
+    }
+
+    .cover-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: 'Cinzel', serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .book-info-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .book-info-author {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .book-info-genre {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-deco {
+      position: relative;
+    }
+
+    .about-deco-box {
+      width: 100%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(201,168,76,0.25);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-deco-box::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16rem;
+      color: rgba(201,168,76,0.08);
+      position: absolute;
+      line-height: 1;
+    }
+
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1.6;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-content .section-label { color: var(--gold-light); }
+
+    .about-content .section-title {
+      color: var(--warm-white);
+    }
+
+    .about-content .section-title em { color: var(--gold-light); }
+
+    .about-text {
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: rgba(245,240,232,0.65);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.45);
+    }
+
+    /* ── NEWSLETTER / CTA ── */
+    #contact {
+      text-align: center;
+      padding: 7rem 4rem;
+      background: var(--parchment);
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+
+    #contact .section-title { margin-bottom: 1rem; }
+
+    .contact-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 3rem;
+    }
+
+    .email-form {
+      display: inline-flex;
+      max-width: 480px;
+      width: 100%;
+      border: 1px solid rgba(26,21,16,0.25);
+      background: var(--warm-white);
+    }
+
+    .email-form input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .email-form input::placeholder { color: var(--ink-soft); opacity: 0.6; }
+
+    .email-form button {
+      padding: 1rem 1.8rem;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .email-form button:hover { background: var(--gold); color: var(--ink); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(245,240,232,0.4);
+      padding: 3rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      color: var(--warm-white);
+      text-decoration: none;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── PARALLAX STRIP ── */
+    .parallax-strip {
+      overflow: hidden;
+      padding: 2.5rem 0;
+      background: var(--ink);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      white-space: nowrap;
+    }
+
+    .parallax-track {
+      display: inline-flex;
+      gap: 3rem;
+      animation: marquee 28s linear infinite;
+    }
+
+    .parallax-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(245,240,232,0.3);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .parallax-item .dot {
+      color: var(--gold);
+      margin: 0 1.5rem;
+      font-style: normal;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      background: var(--warm-white);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 7rem 4rem;
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 4.5rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: var(--cream);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 2.8rem;
+      position: relative;
+      transition: border-color 0.4s, box-shadow 0.4s;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      box-shadow: 0 12px 40px rgba(26,21,16,0.06);
+    }
+
+    .testimonial-quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      line-height: 0.7;
+      color: var(--gold);
+      opacity: 0.25;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .testimonial-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-footer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .testimonial-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      color: var(--cream);
+      flex-shrink: 0;
+    }
+
+    .avatar-a { background: linear-gradient(135deg, #8B5E3C, #C9A84C); }
+    .avatar-b { background: linear-gradient(135deg, #2E6B8A, #1A3A52); }
+    .avatar-c { background: linear-gradient(135deg, #5C3520, #8B5E3C); }
+    .avatar-d { background: linear-gradient(135deg, #3D3228, #6B5E4E); }
+
+    .testimonial-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+
+    .testimonial-role {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+
+    .testimonial-stars {
+      margin-left: auto;
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+    }
+
+    /* ── COUNTER ANIMATION ── */
+    .stat-num[data-target] {
+      transition: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      #testimonials { padding: 5rem 1.5rem; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 5rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 5rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-deco { display: none; }
+      .featured-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">The <span>Light</span> Pages</a>
+    <ul class="nav-links">
+      <li><a href="#categories">Browse</a></li>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Newsletter</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Welcome to The Light Pages</p>
+      <h1 class="hero-title">Where Every <em>Story</em><br>Finds Its Reader</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-subtitle">A curated sanctuary of eBooks, novels, and fictional worlds — handpicked for those who believe a good story is the finest companion.</p>
+      <div class="hero-cta">
+        <a href="#featured" class="btn-primary">Explore the Collection</a>
+        <a href="#categories" class="btn-outline">Browse by Genre</a>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories">
+    <div class="categories-header reveal">
+      <p class="section-label">Our Collection</p>
+      <h2 class="section-title">Browse by <em>Genre</em></h2>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card reveal reveal-delay-1">
+        <span class="category-icon">📖</span>
+        <h3 class="category-name">Literary Fiction</h3>
+        <p class="category-desc">Stories that linger long after the final page — character-driven, beautifully written, and resonant with truth.</p>
+      </div>
+      <div class="category-card reveal reveal-delay-2">
+        <span class="category-icon">🌌</span>
+        <h3 class="category-name">Fantasy & Sci-Fi</h3>
+        <p class="category-desc">Worlds beyond imagination. From epic fantasy realms to starbound futures, the impossible becomes vivid.</p>
+      </div>
+      <div class="category-card reveal reveal-delay-3">
+        <span class="category-icon">🔍</span>
+        <h3 class="category-name">Mystery & Thriller</h3>
+        <p class="category-desc">Page-turning suspense and elegant puzzles that keep you guessing until the very last line.</p>
+      </div>
+      <div class="category-card reveal reveal-delay-4">
+        <span class="category-icon">💌</span>
+        <h3 class="category-name">Romance</h3>
+        <p class="category-desc">Tender, sweeping, and unforgettable love stories across every era and every emotion.</p>
+      </div>
+      <div class="category-card reveal reveal-delay-5">
+        <span class="category-icon">📱</span>
+        <h3 class="category-name">eBooks</h3>
+        <p class="category-desc">Your entire library in your pocket. Thousands of titles ready to read on any device, any time.</p>
+      </div>
+      <div class="category-card reveal reveal-delay-5">
+        <span class="category-icon">✨</span>
+        <h3 class="category-name">Short Stories</h3>
+        <p class="category-desc">Complete worlds in compact form — perfect for a quiet afternoon or a long commute.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured">
+    <div class="featured-header reveal">
+      <div>
+        <p class="section-label">Editor's Picks</p>
+        <h2 class="section-title">Featured <em>Titles</em></h2>
+      </div>
+      <a href="#">View All Titles →</a>
+    </div>
+    <div class="books-grid">
+      <div class="book-card reveal reveal-delay-1">
+        <div class="book-cover">
+          <div class="book-cover-inner cover-1">
+            <span class="cover-title">The Amber Corridor</span>
+          </div>
+          <div class="cover-badge">New</div>
+        </div>
+        <p class="book-info-title">The Amber Corridor</p>
+        <p class="book-info-author">E. Marlowe</p>
+        <p class="book-info-genre">Literary Fiction</p>
+      </div>
+      <div class="book-card reveal reveal-delay-2">
+        <div class="book-cover">
+          <div class="book-cover-inner cover-2">
+            <span class="cover-title">Tides of the Outer Rim</span>
+          </div>
+          <div class="cover-badge">Bestseller</div>
+        </div>
+        <p class="book-info-title">Tides of the Outer Rim</p>
+        <p class="book-info-author">J. Harlow</p>
+        <p class="book-info-genre">Science Fiction</p>
+      </div>
+      <div class="book-card reveal reveal-delay-3">
+        <div class="book-cover">
+          <div class="book-cover-inner cover-3">
+            <span class="cover-title">A Silence Between Stars</span>
+          </div>
+        </div>
+        <p class="book-info-title">A Silence Between Stars</p>
+        <p class="book-info-author">C. Voss</p>
+        <p class="book-info-genre">Fantasy</p>
+      </div>
+      <div class="book-card reveal reveal-delay-4">
+        <div class="book-cover">
+          <div class="book-cover-inner cover-4">
+            <span class="cover-title">The Last Cartographer</span>
+          </div>
+          <div class="cover-badge">eBook</div>
+        </div>
+        <p class="book-info-title">The Last Cartographer</p>
+        <p class="book-info-author">R. Ashford</p>
+        <p class="book-info-genre">Historical Fiction</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-deco reveal-left">
+        <div class="about-deco-box">
+          <p class="about-quote">A reader lives a thousand lives before he dies. The man who never reads lives only one.</p>
+        </div>
+      </div>
+      <div class="about-content reveal-right">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">More Than a <em>Bookstore</em></h2>
+        <p class="about-text">The Light Pages was founded on a simple belief: that stories have the power to illuminate the human experience. We are a curated platform dedicated to connecting readers with the novels, eBooks, and tales that move them.</p>
+        <p class="about-text">Whether you're seeking an epic adventure, a quiet romance, or a thought-provoking literary journey, our editors work tirelessly to surface writing that truly matters.</p>
+        <div class="about-stats">
+          <div>
+            <p class="stat-num" data-target="12000">0</p>
+            <p class="stat-label">Titles</p>
+          </div>
+          <div>
+            <p class="stat-num" data-target="340">0</p>
+            <p class="stat-label">Authors</p>
+          </div>
+          <div>
+            <p class="stat-num" data-target="50000">0</p>
+            <p class="stat-label">Readers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="parallax-strip">
+    <div class="parallax-track">
+      <span class="parallax-item">Literary Fiction <span class="dot">✦</span></span>
+      <span class="parallax-item">Fantasy & Sci-Fi <span class="dot">✦</span></span>
+      <span class="parallax-item">Mystery & Thriller <span class="dot">✦</span></span>
+      <span class="parallax-item">Romance <span class="dot">✦</span></span>
+      <span class="parallax-item">eBooks <span class="dot">✦</span></span>
+      <span class="parallax-item">Short Stories <span class="dot">✦</span></span>
+      <span class="parallax-item">Historical Fiction <span class="dot">✦</span></span>
+      <span class="parallax-item">Young Adult <span class="dot">✦</span></span>
+      <span class="parallax-item">Literary Fiction <span class="dot">✦</span></span>
+      <span class="parallax-item">Fantasy & Sci-Fi <span class="dot">✦</span></span>
+      <span class="parallax-item">Mystery & Thriller <span class="dot">✦</span></span>
+      <span class="parallax-item">Romance <span class="dot">✦</span></span>
+      <span class="parallax-item">eBooks <span class="dot">✦</span></span>
+      <span class="parallax-item">Short Stories <span class="dot">✦</span></span>
+      <span class="parallax-item">Historical Fiction <span class="dot">✦</span></span>
+      <span class="parallax-item">Young Adult <span class="dot">✦</span></span>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="testimonials-header reveal">
+      <p class="section-label">Reader Voices</p>
+      <h2 class="section-title">What Our <em>Readers</em> Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <span class="testimonial-quote-mark">"</span>
+        <p class="testimonial-text">The Light Pages completely transformed how I discover books. Every recommendation feels handpicked just for me — I've found stories I never would have stumbled upon elsewhere.</p>
+        <div class="testimonial-footer">
+          <div class="testimonial-avatar avatar-a">S</div>
+          <div>
+            <p class="testimonial-name">Sophia Renard</p>
+            <p class="testimonial-role">Avid Reader, Paris</p>
+          </div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <span class="testimonial-quote-mark">"</span>
+        <p class="testimonial-text">I've been searching for a platform that takes literature seriously without being pretentious. The Light Pages is exactly that — elegant, curated, and deeply passionate about stories.</p>
+        <div class="testimonial-footer">
+          <div class="testimonial-avatar avatar-b">M</div>
+          <div>
+            <p class="testimonial-name">Marcus Obi</p>
+            <p class="testimonial-role">Writer & Reviewer, Lagos</p>
+          </div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <span class="testimonial-quote-mark">"</span>
+        <p class="testimonial-text">Their eBook collection is extraordinary. I read during my commute every day and The Light Pages keeps my reading list full of genuinely wonderful titles, month after month.</p>
+        <div class="testimonial-footer">
+          <div class="testimonial-avatar avatar-c">A</div>
+          <div>
+            <p class="testimonial-name">Amara Chen</p>
+            <p class="testimonial-role">Book Club Host, Toronto</p>
+          </div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-4">
+        <span class="testimonial-quote-mark">"</span>
+        <p class="testimonial-text">As someone who grew up not reading much, The Light Pages introduced me to fiction in a way that felt inviting rather than overwhelming. The short story collection alone is worth it.</p>
+        <div class="testimonial-footer">
+          <div class="testimonial-avatar avatar-d">J</div>
+          <div>
+            <p class="testimonial-name">James Whitfield</p>
+            <p class="testimonial-role">New Reader, London</p>
+          </div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / NEWSLETTER -->
+  <section id="contact">
+    <p class="section-label">Stay in the Story</p>
+    <h2 class="section-title">Join Our <em>Newsletter</em></h2>
+    <p class="contact-sub">New releases, curated recommendations, and literary news — delivered monthly.</p>
+    <div class="email-form">
+      <input type="email" placeholder="Your email address" />
+      <button>Subscribe</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">The <span>Light</span> Pages</a>
+    <ul class="footer-links">
+      <li><a href="#categories">Browse</a></li>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Newsletter</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 The Light Pages. All rights reserved.</p>
+  </footer>
+
+</body>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── COUNTER ANIMATION ──
+  function formatNum(n, target) {
+    if (target >= 10000) return Math.round(n / 1000) + 'K+';
+    return Math.round(n) + '+';
+  }
+
+  const counters = document.querySelectorAll('.stat-num[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = +el.dataset.target;
+      const duration = 1800;
+      const start = performance.now();
+
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = formatNum(ease * target, target);
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(el => counterObserver.observe(el));
+
+  // ── NAV SHRINK ON SCROLL ──
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.padding = '1rem 4rem';
+    } else {
+      nav.style.padding = '1.5rem 4rem';
+    }
+  });
+</script>
+</body>
+</html>
